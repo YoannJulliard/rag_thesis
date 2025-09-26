@@ -3,13 +3,13 @@ name = "rag-thesis"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11,<3.12"
 dependencies = [
     "grpcio>=1.75.0",
     "langchain>=0.3.27",
     "langchain-community>=0.3.29",
     "langchain-google-genai>=2.1.12",
-    "langchain-postgres>=0.0.15",
     "pypdf>=6.0.0",
     "python-dotenv>=1.1.1",
+    "langchain-chroma",
 ]

@@ -1,7 +1,7 @@
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
-from langchain_postgres import PGVector
+from langchain_chroma import Chroma
 import getpass
 import os
 from dotenv import load_dotenv
@@ -30,18 +30,10 @@ if not os.environ.get("GOOGLE_API_KEY"):
 
 embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
-user = os.getenv("POSTGRES_USER", "postgres")
-password = os.getenv("POSTGRES_PASSWORD")
-host = os.getenv("POSTGRES_HOST", "localhost")
-port = os.getenv("POSTGRES_PORT", "5432")
-database = os.getenv("POSTGRES_DB", "vectordb")
-
-connection_uri = f"postgresql+psycopg://{user}:{password}@{host}:{port}/{database}"
-
-vector_store = PGVector(
-    embeddings=embeddings,
+vector_store = Chroma(
     collection_name="vector_chunks",
-    connection=connection_uri,
+    embedding_function=embeddings,
+    persist_directory="./chroma_langchain_db",  # Where to save data locally, remove if not necessary
 )
 
 ids = []

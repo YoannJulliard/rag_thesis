@@ -14,3 +14,6 @@ wheels/
 
 # pdf folder
 pdf/
+
+# database
+chroma_langchain_db/
