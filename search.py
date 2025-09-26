@@ -20,11 +20,27 @@ vector_store = Chroma(
 
 retriever = vector_store.as_retriever(
     search_type="similarity",
-    search_kwargs={"k": 20},
+    search_kwargs={"k": 5},
 )
 
-retriever.batch(
-    [
-        "Qu'est-ce que la valence ?",
-    ],
-)
+# retriever.batch(
+#     [
+#         "Qu'est-ce que la valence ?",
+#     ],
+# )
+
+def search(question: str):
+    """
+    Retrieve relevant documents for a given question.
+
+    Returns:
+        List of tuples: (page_content, page_number)
+    """
+    docs = retriever.get_relevant_documents(question)
+    results = []
+    for doc in docs:
+        content = doc.page_content
+        metadata = doc.metadata
+        page_number = metadata.get("page", "N/A")  # default if not set
+        results.append((content, page_number))
+    return results
