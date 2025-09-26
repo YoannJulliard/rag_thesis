@@ -18,8 +18,13 @@ vector_store = Chroma(
     persist_directory="./chroma_langchain_db",  # Where to save data locally, remove if not necessary
 )
 
-results = vector_store.similarity_search(
-    "Qu'est-ce que la valence ?"
+retriever = vector_store.as_retriever(
+    search_type="similarity",
+    search_kwargs={"k": 20},
 )
 
-print(results[0])
+retriever.batch(
+    [
+        "Qu'est-ce que la valence ?",
+    ],
+)
