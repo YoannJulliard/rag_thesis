@@ -12,4 +12,6 @@ dependencies = [
     "pypdf>=6.0.0",
     "python-dotenv>=1.1.1",
     "langchain-chroma",
+    "fastapi>=0.117.1",
+    "uvicorn>=0.37.0",
 ]
