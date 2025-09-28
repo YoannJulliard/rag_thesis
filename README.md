@@ -1,6 +1,6 @@
-# Discutez avec ma thèse – LLM RAG Demo Project
+# Chat with my thesis – LLM RAG Demo Project
 
-This project is a **demo application** showcasing how to build a simple **Retrieval-Augmented Generation (RAG) pipeline** using LangChain, Chroma, and Google’s Gemini models.  
+This project is a **demo application** showcasing how to build a simple **Retrieval-Augmented Generation (RAG) pipeline** using LangChain, Chroma, and Google’s Gemini models to setup a **thesis-dedicated chatbot**.
 
 The goal is to make an academic thesis **interactive**, by allowing users to query it in natural language and receive context-based answers powered by a Large Language Model (LLM).  
 
@@ -118,3 +118,4 @@ Then open `http://127.0.0.1:8000` to access the frontend.
 - Currently optimized for use with a single thesis PDF.
 - Chroma is used for **local persistence** (no external database needed).
 - API rate limits are respected via batching in document ingestion.
+- The frontend was fully generated using LLMs and the first version of this README.md as well.
